@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Osler-inspired Medical Design Foundation */
+  --bg-ivory: #F7F7F1;
+  --bg-ivory-light: #FDFDFB;
+  --bg-sage: #DCE9DF;
+  --forest-green: #47765D;
+  --forest-dark: #375D49;
+  --deep-green: #283B33;
+  --muted-teal: #3D6B68;
+  --warm-beige: #E8E4D9;
+  --warm-accent: #C86D51;
+  --gold-accent: #B8973E;
+
+  /* Backward compatible tokens */
+  --accent: #47765D;
+  --accent-lt: #52b788;
+  --accent-sage: #DCE9DF;
+  --accent-warm: #C86D51;
+  --accent-gold: #B8973E;
+  --bg-dark: #1E2D27;
+
+  /* Typography variables */
+  --font-playfair: 'Playfair Display', serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#F7F7F1] text-[#283B33] font-sans antialiased selection:bg-[#DCE9DF] selection:text-[#283B33];
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-[#283B33];
+  }
+
+  /* Accessible global focus indicator */
+  :focus-visible {
+    @apply outline-none ring-2 ring-[#47765D] ring-offset-2 ring-offset-[#F7F7F1];
+  }
+}
+
+@layer components {
+  /* Restrained, trustworthy healthcare buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-[#47765D] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:bg-[#375D49] hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47765D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F1] active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-[#283B33]/15 bg-[#FDFDFB] px-6 py-2.5 text-sm font-medium text-[#283B33] shadow-sm transition-all duration-150 hover:bg-[#DCE9DF]/50 hover:border-[#47765D]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#47765D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F1] active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-warm {
+    @apply inline-flex items-center justify-center rounded-xl bg-[#C86D51] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:bg-[#A6543B] hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86D51] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F1] active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .card-3d {
+    @apply rounded-2xl border border-[#283B33]/10 bg-[#FDFDFB] p-6 shadow-[0_1px_3px_rgba(40,59,51,0.04),0_6px_16px_rgba(40,59,51,0.03)] transition-all duration-200 hover:shadow-[0_4px_20px_rgba(40,59,51,0.08)] hover:border-[#47765D]/25;
+  }
+
+  .eyebrow-label {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-[#47765D]/20 bg-[#DCE9DF]/60 px-3 py-1 text-xs font-medium tracking-wide text-[#283B33];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#283B33] via-[#47765D] to-[#283B33] bg-clip-text text-transparent;
+  }
+
+  /* Reusable Page Containers and Layout Systems */
+  .page-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full;
+  }
+
+  .page-container-narrow {
+    @apply mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 w-full;
+  }
+
+  .section-padding {
+    @apply py-10 sm:py-16 lg:py-20;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-[#283B33]/10 bg-[#FDFDFB] p-6 shadow-[0_1px_3px_rgba(40,59,51,0.04),0_8px_24px_rgba(40,59,51,0.03)];
+  }
+
+  .surface-subtle {
+    @apply rounded-2xl border border-[#283B33]/08 bg-[#DCE9DF]/30 p-5;
+  }
+
+  .surface-inset {
+    @apply rounded-xl border border-[#283B33]/08 bg-[#EFEFE8]/50 p-4;
+  }
+}
+
+/* Reduced motion preference override */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
